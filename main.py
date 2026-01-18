@@ -12,6 +12,22 @@ def convert(ls):
     ls[1] = int(ls[1])
     return ls
 
+def check_deck_ship_more_1(ls, count):
+    generate_ls = []
+    for i in range(ls[0][0], ls[1][0] + 1):
+        for g in range(ls[0][1], ls[1][1] + 1):
+            generate_ls.append([i, g])
+    if all([check(el) for el in generate_ls]):
+        for i in generate_ls:
+            field_ls[i[1]][i[0]] = "К "
+        show_field()
+        count += 1
+        return count
+    else:
+        print("Занято")
+        return count
+
+
 def building_field():
     for i in range(1, 11):
         row = [str(i) if i != 10 else str("X")]
@@ -98,26 +114,16 @@ def single_1_ships():
         else:
             print("Укажите корекртные значения")
 
-def single_2_ships():
-    print("Поставьте 3 двухпалбуных корабля на поле(напишите координаты по очереди), сначала координаты начала корабля, затем конца")
+def single_2_ships(deck, count_ship):
     count = 0
-    while count != 3:
+    while count != count_ship:
         coordinates_start = input().split(" ")
         coordinates_finsh = input().split(" ")
         if data_validation(coordinates_start) and data_validation(coordinates_finsh):
             coordinates_ship = sorted([convert(coordinates_start), convert(coordinates_finsh)])
-            if (abs(coordinates_ship[0][0] - coordinates_ship[1][0]) == 1 and abs(coordinates_ship[0][1] - coordinates_ship[1][1]) == 0) or (abs(coordinates_ship[0][0] - coordinates_ship[1][0]) == 0 and abs(coordinates_ship[0][1] - coordinates_ship[1][1]) == 1):
-                generate_ls = []
-                for i in range(coordinates_ship[0][0], coordinates_ship[1][0]+1):
-                    for g in range(coordinates_ship[0][1], coordinates_ship[1][1] + 1):
-                        generate_ls.append([i, g])
-                if all([check(el) for el in generate_ls]):
-                    for i in generate_ls:
-                        field_ls[i[1]][i[0]] = "К "
-                    show_field()
-                    count += 1
-                else:
-                    print("Занято")
+            if (abs(coordinates_ship[0][0] - coordinates_ship[1][0]) == deck and abs(coordinates_ship[0][1] - coordinates_ship[1][1]) == 0) or (abs(coordinates_ship[0][0] - coordinates_ship[1][0]) == 0 and abs(coordinates_ship[0][1] - coordinates_ship[1][1]) == deck):
+                count = check_deck_ship_more_1(coordinates_ship, count)
+                print(count)
             else:
                 print("Координаты корабля не коректны, переходи")
 
@@ -132,6 +138,12 @@ time.sleep(0.5)
 building_ship = True
 
 while building_ship:
-    single_2_ships()
+    single_1_ships()
+    print("Поставьте 3 двухпалбуных корабля на поле(напишите координаты по очереди), сначала координаты начала корабля, затем конца")
+    single_2_ships(1, 3)
+    print("Поставьте 2 трехпалубмных корабля на поле(напишите координаты по очереди), сначала координаты начала корабля, затем конца")
+    single_2_ships(2, 2)
+    print("Поставьте 1 четыпехпалбный корабль на поле(напишите координаты по очереди), сначала координаты начала корабля, затем конца")
+    single_2_ships(3, 1)
     building_ship = False
 
